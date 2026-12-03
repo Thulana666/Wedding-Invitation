@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import { getImageProps } from 'next/image';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import { wedding } from '@/config/wedding';
@@ -23,6 +23,27 @@ function Letters({ text, delay, revealed }) {
         </motion.span>
       ))}
     </span>
+  );
+}
+
+/**
+ * The names cover the middle of the screen, so wide screens and upright phones
+ * each get a photograph framed to keep the couple clear of them. Only the one
+ * that fits the screen is downloaded.
+ */
+function HeroPhoto({ image }) {
+  const common = { alt: image.alt, fill: true, quality: 85, loading: 'eager', fetchPriority: 'high', className: styles.image };
+  const {
+    props: { srcSet: wide },
+  } = getImageProps({ ...common, src: image.src, sizes: '100vw' });
+  // On an upright phone the photo fills the height, so it is wider than the screen.
+  const { props: upright } = getImageProps({ ...common, src: image.portraitSrc, sizes: '85vh' });
+
+  return (
+    <picture>
+      <source media="(orientation: landscape)" srcSet={wide} sizes="100vw" />
+      <img {...upright} alt={image.alt} />
+    </picture>
   );
 }
 
@@ -55,7 +76,7 @@ export default function Hero({ revealed, delay = 0 }) {
           animate={revealed ? { scale: 1.04, opacity: 1 } : {}}
           transition={{ duration: 3.2, ease: EASE, delay: d }}
         >
-          <Image src={images.hero.src} alt={images.hero.alt} fill preload sizes="100vw" quality={85} className={styles.image} />
+          <HeroPhoto image={images.hero} />
         </motion.div>
       </motion.div>
 

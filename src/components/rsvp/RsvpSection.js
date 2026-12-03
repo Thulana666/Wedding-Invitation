@@ -184,7 +184,7 @@ export default function RsvpSection({ invitation }) {
   return (
     <section id="rsvp" className={`section ${styles.section}`} aria-labelledby="rsvp-title">
       <div className={styles.bg} aria-hidden="true">
-        <Image src={wedding.images.together.src} alt="" fill sizes="100vw" className={styles.bgImg} />
+        <Image src={wedding.images.rsvp.src} alt="" fill sizes="100vw" className={styles.bgImg} />
       </div>
       <div className={`container ${styles.inner}`}>
         <Reveal className={styles.head}>

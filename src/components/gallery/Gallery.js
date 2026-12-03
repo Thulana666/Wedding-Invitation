@@ -127,7 +127,14 @@ export default function Gallery() {
             <li key={item.src} className={`${styles.item} ${styles[item.layout] || ''}`}>
               <button type="button" className={styles.tile} onClick={() => setOpen(i)} aria-label={`Open photo ${i + 1}: ${item.caption}`}>
                 <MaskReveal className={styles.frame} delay={(i % 3) * 0.08}>
-                  <Image src={item.src} alt={item.alt} fill sizes={SIZES[item.layout] || SIZES.square} className={styles.thumb} />
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    sizes={SIZES[item.layout] || SIZES.square}
+                    className={styles.thumb}
+                    style={item.position ? { objectPosition: item.position } : undefined}
+                  />
                 </MaskReveal>
                 <span className={styles.tileCaption}>
                   <span>{String(i + 1).padStart(2, '0')}</span>

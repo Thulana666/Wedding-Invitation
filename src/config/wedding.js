@@ -143,32 +143,58 @@ export const wedding = {
   },
 
   images: {
-    // Drop the couple's photographs into public/images and keep these paths,
-    // or change the paths here. See public/images/README.md.
-    hero: { src: '/images/hero/hero.jpg', alt: 'Dilki and Supun' },
-    bride: { src: '/images/story/bride.jpg', alt: 'Dilki' },
-    groom: { src: '/images/story/groom.jpg', alt: 'Supun' },
-    together: { src: '/images/story/together.jpg', alt: 'Dilki and Supun together' },
-    invitation: { src: '/images/story/invitation.jpg', alt: 'Dilki and Supun' },
+    // Pre-shoot photographs, named after the photographer's originals. Give a
+    // replacement photo a new file name, or caches keep showing the old one.
+    // See public/images/README.md.
+    hero: {
+      src: '/images/hero/RAV05471.jpg', // landscape screens, cropped so the couple is left of the names
+      portraitSrc: '/images/hero/RAV04801.jpg', // upright phones
+      alt: 'Dilki and Supun',
+    },
+    bride: { src: '/images/story/RAV05390.jpg', alt: 'Dilki standing in a satin gown in a tropical garden' },
+    groom: { src: '/images/story/RAV05263.jpg', alt: 'Supun in a cream jacket on the garden steps' },
+    together: { src: '/images/story/RAV05033.jpg', alt: 'Dilki and Supun kissing on a stone staircase framed by tropical plants' },
+    invitation: { src: '/images/story/RAV05129.jpg', alt: 'Dilki and Supun on the garden staircase' },
+    rsvp: { src: '/images/gallery/RAV05231.jpg' }, // faint backdrop behind the RSVP form
   },
 
   /**
    * Pre-wedding photoshoot gallery. `layout` controls the editorial grid:
-   * 'feature' (full width), 'wide', 'tall' or 'square'. The grid is designed
-   * around repeating groups of: tall, square, square, wide — framed by
-   * feature images. Keep that rhythm when adding photos to avoid gaps.
+   * 'feature' (full width), 'wide', 'tall' or 'square'. The grid is built from
+   * groups of tall, square, square, wide, with feature images between them. A
+   * trio of talls may come just before a group. Keep that rhythm to avoid gaps.
+   * `position` (optional) moves the crop in the grid, as CSS object-position;
+   * the full photo always shows when opened.
    */
   gallery: [
-    { src: '/images/gallery/gallery-01.jpg', layout: 'feature', caption: 'Pre-shoot photograph 01', alt: 'Pre-wedding photograph of Dilki and Supun' },
-    { src: '/images/gallery/gallery-02.jpg', layout: 'tall', caption: 'Pre-shoot photograph 02', alt: 'Pre-wedding photograph of Dilki and Supun' },
-    { src: '/images/gallery/gallery-03.jpg', layout: 'square', caption: 'Pre-shoot photograph 03', alt: 'Pre-wedding photograph of Dilki and Supun' },
-    { src: '/images/gallery/gallery-04.jpg', layout: 'square', caption: 'Pre-shoot photograph 04', alt: 'Pre-wedding photograph of Dilki and Supun' },
-    { src: '/images/gallery/gallery-05.jpg', layout: 'wide', caption: 'Pre-shoot photograph 05', alt: 'Pre-wedding photograph of Dilki and Supun' },
-    { src: '/images/gallery/gallery-06.jpg', layout: 'tall', caption: 'Pre-shoot photograph 06', alt: 'Pre-wedding photograph of Dilki and Supun' },
-    { src: '/images/gallery/gallery-07.jpg', layout: 'square', caption: 'Pre-shoot photograph 07', alt: 'Pre-wedding photograph of Dilki and Supun' },
-    { src: '/images/gallery/gallery-08.jpg', layout: 'square', caption: 'Pre-shoot photograph 08', alt: 'Pre-wedding photograph of Dilki and Supun' },
-    { src: '/images/gallery/gallery-09.jpg', layout: 'wide', caption: 'Pre-shoot photograph 09', alt: 'Pre-wedding photograph of Dilki and Supun' },
-    { src: '/images/gallery/gallery-10.jpg', layout: 'feature', caption: 'Pre-shoot photograph 10', alt: 'Pre-wedding photograph of Dilki and Supun' },
+    { src: '/images/gallery/RAV04717.jpg', layout: 'feature', position: 'center 30%', caption: 'By the lake', alt: 'Dilki and Supun smiling beside a lake, Dilki holding a bouquet of white flowers' },
+
+    { src: '/images/gallery/RAV04747.jpg', layout: 'tall', position: '72% center', caption: 'Along the water', alt: 'Dilki and Supun walking along the edge of a lake beneath tall trees' },
+    { src: '/images/gallery/RAV04994.jpg', layout: 'square', caption: 'Close', alt: 'Dilki and Supun face to face, holding hands' },
+    { src: '/images/gallery/RAV04948.jpg', layout: 'square', position: 'center 65%', caption: 'Forehead to forehead', alt: 'Dilki and Supun resting their foreheads together on a lawn by the lake' },
+    { src: '/images/gallery/RAV05231.jpg', layout: 'wide', position: 'center 70%', caption: 'A twirl on the lawn', alt: 'Black-and-white photograph of Supun twirling Dilki on a lawn' },
+
+    { src: '/images/gallery/RAV04905.jpg', layout: 'tall', caption: 'Soft light', alt: 'Dilki and Supun embracing in soft light beneath the trees' },
+    { src: '/images/gallery/RAV04801.jpg', layout: 'tall', caption: 'Reflections', alt: 'Dilki and Supun embracing beside a lake that mirrors the trees and sky' },
+    { src: '/images/gallery/RAV05159.jpg', layout: 'tall', position: '35% center', caption: 'Hand in hand', alt: 'Dilki and Supun laughing as they walk hand in hand across a lawn' },
+
+    { src: '/images/gallery/RAV05213.jpg', layout: 'tall', caption: 'In the garden', alt: 'Dilki and Supun embracing on a garden lawn' },
+    { src: '/images/gallery/RAV05202.jpg', layout: 'square', position: 'center 30%', caption: 'A kiss on the cheek', alt: 'Supun kissing Dilki on the cheek as she smiles' },
+    { src: '/images/gallery/RAV05057.jpg', layout: 'square', position: 'center 65%', caption: 'On the steps', alt: 'Dilki and Supun sitting close together on garden steps' },
+    { src: '/images/gallery/RAV05033.jpg', layout: 'wide', position: 'center 60%', caption: 'The staircase', alt: 'Dilki and Supun kissing on a stone staircase framed by tropical plants' },
+
+    { src: '/images/gallery/RAV05471.jpg', layout: 'feature', caption: 'By the long pool', alt: 'Dilki and Supun standing at the edge of a long reflecting pool in a tropical garden' },
+
+    { src: '/images/gallery/RAV05607.jpg', layout: 'tall', position: '60% center', caption: 'Among the vines', alt: 'Dilki and Supun holding hands beside a vine-covered wall' },
+    { src: '/images/gallery/RAV05449.jpg', layout: 'tall', caption: 'Poolside', alt: 'Dilki and Supun walking hand in hand along the edge of a pool' },
+    { src: '/images/gallery/RAV05710.jpg', layout: 'tall', caption: 'After dark', alt: 'Dilki and Supun sitting together on a wooden jetty at night' },
+
+    { src: '/images/gallery/RAV05423.jpg', layout: 'tall', caption: 'Nose to nose', alt: 'Dilki and Supun smiling nose to nose, hands clasped' },
+    { src: '/images/gallery/RAV05298.jpg', layout: 'square', caption: 'A warm embrace', alt: 'Supun holding Dilki from behind and kissing her cheek in front of green wooden shutters' },
+    { src: '/images/gallery/RAV05403.jpg', layout: 'square', position: 'center 20%', caption: 'Side by side', alt: 'Dilki and Supun sitting cheek to cheek, smiling at the camera' },
+    { src: '/images/gallery/RAV05590.jpg', layout: 'wide', position: 'center 40%', caption: 'Laughter', alt: 'Dilki hugging Supun from behind as they both smile' },
+
+    { src: '/images/gallery/RAV05826.jpg', layout: 'feature', position: 'center 35%', caption: 'Under the branches', alt: 'Dilki and Supun leaning together on a low tree branch at night' },
   ],
 
   // Shown in link previews, before anyone opens the invitation, so keep the
